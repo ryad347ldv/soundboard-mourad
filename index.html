@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon Soundboard</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: white;
+  text-align: center;
+}
+
+h1 {
+  margin-top: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 15px;
+  padding: 20px;
+}
+
+button {
+  padding: 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 12px;
+  background: #2b6cff;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1a4ed8;
+}
+</style>
+</head>
+<body>
+
+<h1>🎧 Mon Soundboard</h1>
+
+<div class="grid">
+  <button onclick="play('s1')">Son 1</button>
+  <button onclick="play('s2')">Son 2</button>
+  <button onclick="play('s3')">Son 3</button>
+  <button onclick="play('s4')">Son 4</button>
+  <button onclick="play('s5')">Son 5</button>
+  <button onclick="play('s6')">Son 6</button>
+</div>
+
+<audio id="s1" src="son1.mp3"></audio>
+<audio id="s2" src="son2.mp3"></audio>
+<audio id="s3" src="son3.mp3"></audio>
+<audio id="s4" src="son4.mp3"></audio>
+<audio id="s5" src="son5.mp3"></audio>
+<audio id="s6" src="son6.mp3"></audio>
+
+<script>
+function play(id) {
+  document.getElementById(id).currentTime = 0;
+  document.getElementById(id).play();
+}
+</script>
+
+</body>
+</html>
